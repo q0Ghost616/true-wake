@@ -1,0 +1,31 @@
+================================================================================
+TrueWake v5.3 First-Principles Controlled Physics Simulation Report
+Vehicle: rss_formula_hybrid_2020 | Mass: 746 kg | Area: 1.50 m2
+Aero Baseline: CL_F=2.15 CL_R=2.96 CD=1.60 rho=1.161 kg/m3
+================================================================================
+220.0 km/h Controlled Matrix (Matches In-Game Straight-Line Calibration Speed):
+Case                     | CleanDF(F/R)  | Wash F/R (N)   | Slip(N)  | Loss F/R    | Bal%  | Asym% | RollNm 
+------------------------------------------------------------------------------------------------------------
+CASE_1_CLEAN_AIR         |  4661/ 6417 N |     0/    0 N |      0 N |  0.0/ 0.0% | 42.1% |  0.0% |     +0
+CASE_2_12M_CENTER        |  4661/ 6417 N |  1401/ 1292 N |    427 N | 30.1/20.1% | 38.9% |  0.0% |     +0
+CASE_3_12M_OFFSET        |  4661/ 6417 N |   944/  823 N |    241 N | 20.3/12.8% | 39.9% | 32.8% |   -433
+CASE_4_25M_FAR           |  4661/ 6417 N |   877/  788 N |    254 N | 18.8/12.3% | 40.2% |  0.0% |     +0
+CASE_5_3M_BOW_WAVE       |  4661/ 6417 N |  2144/ 2055 N |    704 N | 46.0/32.0% | 36.6% |  0.0% |     +0
+CASE_6_12M_DRS_ON        |  4661/ 6417 N |  1277/ 1094 N |    335 N | 27.4/17.0% | 38.9% |  0.0% |     +0
+CASE_7_AC_DENSITY_DEBIAS |  4661/ 6417 N |  1157/  900 N |    150 N | 24.8/14.0% | 38.8% |  0.0% |     +0
+CASE_2_12M_250KMH        |  6019/ 8286 N |  1829/ 1688 N |    558 N | 30.4/20.4% | 38.8% |  0.0% |     +0
+CASE_3_12M_OFF_250       |  6019/ 8286 N |  1234/ 1075 N |    315 N | 20.5/13.0% | 39.9% | 32.9% |   -567
+CASE_4_25M_250KMH        |  6019/ 8286 N |  1161/ 1043 N |    335 N | 19.3/12.6% | 40.1% |  0.0% |     +0
+
+Published F1 2020-2021 Aero Literature vs. TrueWake v5.2 Simulation:
+  - Front DF Loss @ 12m (220 km/h): 30.1% (Real F1 2020/21 range: 20-38%)
+  - Slipstream Drag Drop @ 12m:     12.3% (Real F1 DRS-off range: 10-20%)
+  - Aero Balance Shift @ 12m:       42.1% -> 38.9% Front (-3.2%)
+  - Offset (+1.5m) L/R FL/FR Asym:  32.8% (317 vs 627 N) | Wash vs Center: 67.4%
+  - Far Wake (25m / 12m Decay):     62.6% remaining (877 / 1401 N)
+  - Emitter DRS Open Effect @ 12m:  Front Wash 1401 -> 1277 N | Slip 427 -> 335 N
+
+Comparison Against Real Assetto Corsa Telemetry (truewake_telemetry.csv, 4926 rows):
+  - Live Clean (>180 km/h, n=167): avgSpeed=203.3 km/h | avgDF=1975/2727 N | Bal=42.0%
+  - Live Close Wake (n=110): avgSpeed=238.1 km/h avgGap=12.3m | Measured Wash F/R/S=176/174/1 N
+  - Digital-Twin Predicted @ (238.1 km/h, 12.3m):         Wash F/R/S=1604/1474/481 N
